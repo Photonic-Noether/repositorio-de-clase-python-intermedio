@@ -1,21 +1,21 @@
 [project]
-name = "aprendiendo-git-y-python"
+name = "repositorio-de-clase-python-intermedio"
 version = "0.1.0"
-description = ""
-authors = [
-    {name = "Joaquin Hernandez Martinez",email = "starseeker.code@gmail.com"}
-]
+description = "Add your description here"
 readme = "README.md"
+authors = [
+    { name = "Joaquin Hernandez Martinez", email = "starseeker.code@gmail.com" }
+]
 requires-python = ">=3.14"
 dependencies = [
-    "ruff (>=0.17.6,<0.18.0)"
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
 ]
 
+[project.scripts]
+repositorio-de-clase-python-intermedio = "repositorio_de_clase_python_intermedio:main"
 
 [build-system]
-requires = ["poetry-core>=2.0.0,<3.0.0"]
-build-backend = "poetry.core.masonry.api"
-
-[tool.ruff.lint]
-select = ["E", "F"]
-ignore = ["F401"]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
