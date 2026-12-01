@@ -1,16 +1,14 @@
 [project]
 name = "repositorio-de-clase-python-intermedio"
 version = "0.1.0"
-description = "Add your description here"
+description = "Basic modular structure for API calls"
 readme = "README.md"
 authors = [
     { name = "Joaquin Hernandez Martinez", email = "starseeker.code@gmail.com" }
 ]
 requires-python = ">=3.14"
 dependencies = [
-    "mypy>=2.4.1",
-    "pytest>=9.2.0",
-    "ruff>=0.17.6",
+    "requests>=2.34.2",
 ]
 
 [project.scripts]
@@ -19,3 +17,29 @@ repositorio-de-clase-python-intermedio = "repositorio_de_clase_python_intermedio
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+    "types-requests>=2.33.0.20261030",
+]
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM"]
+
+[tool.mypy]
+strict = false
+files = ["src", "tests"]
+# Silences import-not-found / import-untyped; unresolved imports become Any
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# pytest ignores a file named just "test.py" unless it is listed here
+python_files = ["test.py", "test_*.py"]
