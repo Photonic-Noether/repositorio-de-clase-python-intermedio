@@ -1,12 +1,17 @@
-import requests
+import json
+import pathlib
 
 import client
 
-api = client.ApiClient("https://zenquotes.io/api")
-api.set_endpoint("quotes")
-mensaje_server = requests.get("https://zenquotes.io/api/quotes").json()[0]["q"]
+#  https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&hourly=temperature_2m
+
+params = {"latitude": 52.52, "longitude": 13.41}
+mock_path = pathlib.Path("tests\\mock.json").resolve()
+c = client.ApiClient("https://api.open-meteo.com/v1", "forecast", params)
 
 
-def test_get_info():
-    resultado = api.get_info()
-    assert resultado == mensaje_server
+def test_cliente():
+    with open(mock_path) as json_test:
+        data_json_test = json.load(json_test)
+    del c.data["generationtime_ms"]
+    assert c.data == data_json_test
