@@ -12,7 +12,7 @@ uv run pre-commit install
 ## Commands
 
 ```sh
-uv run repositorio-de-clase-python-intermedio
+uv run python src/main.py
 uv run pytest
 uv run mypy
 uv run ruff check
