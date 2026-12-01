@@ -11,7 +11,7 @@ APP PARA COMUNICARSE CON UNA API
 
 
 def menu_conexion():
-    url = input("Dame la url: ")
+    url = input("Dame la url: ")  # https://zenquotes.io/api
     endpoint = input("Dame el endpoint: ")
     opciones = {}
     while True:
