@@ -37,7 +37,7 @@ line-length = 88
 select = ["E", "W", "F", "I", "B", "UP", "SIM"]
 
 [tool.mypy]
-strict = false
+strict = true
 files = ["src", "tests"]
 ignore_missing_imports = true
 
